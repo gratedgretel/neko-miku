@@ -1,4 +1,4 @@
-name: Build Vencord with NekoMiku
+name: Build Vencord with nekomiku
 
 on:
   push:
@@ -18,10 +18,10 @@ jobs:
       - name: Clone official Vencord repository
         run: git clone --depth 1 https://github.com/Vendicated/Vencord
 
-      - name: Copy NekoMiku into Vencord userplugins
+      - name: Copy nekomiku into Vencord userplugins
         run: |
           mkdir -p vencord/src/userplugins
-          cp -r my-plugin/NekoMiku vencord/src/userplugins/
+          cp -r my-plugin/nekomiku vencord/src/userplugins/
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
