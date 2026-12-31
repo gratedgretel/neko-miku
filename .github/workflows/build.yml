@@ -32,8 +32,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'pnpm'
-          cache-dependency-path: vencord/pnpm-lock.yaml
 
       - name: Install dependencies and build browser extension
         working-directory: vencord
@@ -44,5 +42,5 @@ jobs:
       - name: Upload Chromium Unpacked Extension
         uses: actions/upload-artifact@v4
         with:
-          name: vencord-miku-chromium
+          name: vencord-nekomiku-chromium
           path: vencord/dist/chromium-unpacked/
