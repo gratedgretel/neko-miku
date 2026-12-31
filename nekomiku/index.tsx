@@ -23,7 +23,7 @@ export default definePlugin({
             right: "20px",
             width: `${currentSize}px`,
             height: `${currentSize}px`,
-            backgroundImage: 'url("https://pinimg.com")',
+            backgroundImage: 'url("https://i.pinimg.com/originals/e2/45/27/e24527408cab572eb4a5adc8aec3afb5.gif")',
             backgroundSize: "contain",
             backgroundRepeat: "no-repeat",
             backgroundPosition: "bottom right",
