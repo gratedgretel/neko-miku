@@ -51,7 +51,7 @@ go in discord, then settings, then click on themes and search up 'nekomiku'
 
 1. fork the repo, go to actions, enable workflows and click run workflow
 2. once the build finishes loading, download the zip file on the bottom
-3. extract the zip into a folder, open new tab and enter chrome://extensions. enable developer mode on the top right corner, and click load unpacked on the top left corner and insert the extracted folder
+3. extract the zip into a folder, open new tab and enter `chrome://extensions`. enable developer mode on the top right corner, and click load unpacked on the top left corner and insert the extracted folder
 <details>
 <summary><b>+</b></summary>
 <br/>
