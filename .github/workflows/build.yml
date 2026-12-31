@@ -1,4 +1,4 @@
-name: Build Vencord with nekomiku
+name: Build Vencord with NekoMiku
 
 on:
   push:
@@ -15,8 +15,11 @@ jobs:
         with:
           path: my-plugin
 
-      - name: Clone official Vencord repository
-        run: git clone --depth 1 https://github.com/Vendicated/Vencord
+      - name: Checkout official Vencord repository
+        uses: actions/checkout@v4
+        with:
+          repository: Vendicated/Vencord
+          path: vencord
 
       - name: Copy nekomiku into Vencord userplugins
         run: |
