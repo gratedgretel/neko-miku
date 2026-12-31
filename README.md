@@ -68,6 +68,13 @@ this is so the extracted folder youre about to load doesnt cause any problems wi
 
 ## extra
 heavily inspired off of that <a href="https://github.com/UbeJelly/KoDansu">konata desktop thing</a>
-<p>you can always edit this and put your own gif/img with any character you want, its all up to you. i only made this for fun lol. though id recommend just changing the img source and leave the name as it is because i wouldnt do all of that lmao</p>
+<p>you can always edit this and put your own gif/img with any character you want, its all up to you.</p>
+
+<details>
+<summary><b>+</b></summary>
+<br/>
+<img width="872" height="433" alt="image" src="https://github.com/user-attachments/assets/e23ad436-199f-4a53-b7c7-07400b2deccb" />
+<br/><br/>
+</details>
 <p>this might work the same with equicord but youd have to go through the same pain i went through to change the vencord thing to equicord</p>
 <p><a href="https://se.pinterest.com/pin/660058889186906797/"/>gif source</a></p>
