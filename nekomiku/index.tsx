@@ -1,6 +1,6 @@
 import definePlugin from "@utils/types";
 
-let buddyEl: HTMLDivElement | null = null;
+let nekomikuEl: HTMLDivElement | null = null;
 
 export default definePlugin({
     name: "nekomiku",
@@ -8,19 +8,22 @@ export default definePlugin({
     authors: [{ name: "hassledhansel / gratedgretel", id: 197007859n }],
 
     start() {
-        // Clean up if an instance already exists
-        document.getElementById("nekomiku-buddy")?.remove();
+        document.getElementById("nekomiku-overlay")?.remove();
 
         const el = document.createElement("div");
-        el.id = "nekomiku-buddy";
+        el.id = "nekomiku-overlay";
+
+        let currentSize = 180;
+        const minSize = 60;
+        const maxSize = 600;
 
         Object.assign(el.style, {
             position: "fixed",
             bottom: "20px",
             right: "20px",
-            width: "180px",
-            height: "180px",
-            backgroundImage: 'url("https://i.pinimg.com/originals/e2/45/27/e24527408cab572eb4a5adc8aec3afb5.gif")',
+            width: `${currentSize}px`,
+            height: `${currentSize}px`,
+            backgroundImage: 'url("https://pinimg.com")',
             backgroundSize: "contain",
             backgroundRepeat: "no-repeat",
             backgroundPosition: "bottom right",
@@ -61,13 +64,24 @@ export default definePlugin({
             }
         };
 
+        el.addEventListener("wheel", (e: WheelEvent) => {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const step = e.deltaY < 0 ? 15 : -15;
+            currentSize = Math.min(maxSize, Math.max(minSize, currentSize + step));
+
+            el.style.width = `${currentSize}px`;
+            el.style.height = `${currentSize}px`;
+        }, { passive: false });
+
         (document.body || document.documentElement).appendChild(el);
-        buddyEl = el;
+        nekomikuEl = el;
     },
 
     stop() {
-        buddyEl?.remove();
-        document.getElementById("nekomiku-buddy")?.remove();
-        buddyEl = null;
+        nekomikuEl?.remove();
+        document.getElementById("nekomiku-overlay")?.remove();
+        nekomikuEl = null;
     }
 });
