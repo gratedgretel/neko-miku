@@ -8,7 +8,7 @@ const DEFAULT_IMAGE = "https://i.pinimg.com/originals/e2/45/27/e24527408cab572eb
 const settings = definePluginSettings({
     imageUrl: {
         type: OptionType.STRING,
-        description: "image or gif url",
+        description: "insert any gif of your choice if you dont like miku..",
         default: DEFAULT_IMAGE,
         onChange: (newValue: string) => {
             if (nekomikuEl) {
