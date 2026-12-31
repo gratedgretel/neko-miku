@@ -1,5 +1,6 @@
 # neko miku
 its rather nice to have a small miku with cat ears to entertain you indefinitely on the corner of your screen..
+! [.github/nekomiku.gif](.github/nekomiku.gif)
 
 <details>
 <summary><b>w/o theme</b></summary>
