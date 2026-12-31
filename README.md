@@ -1,14 +1,13 @@
 # neko miku
 its rather nice to have a small miku with cat ears to entertain you indefinitely on the corner of your screen..
 
-<img width="800" height="533" alt="Screenrecording2026-12-3112 35 59PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/7ee11989-f82c-4d8b-aa24-1491a4480984" />
-
+<img width="800" height="538" alt="Screenrecording2026-12-311 19 18PM-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/ffaa95f7-6fbf-49ec-98e2-9a2092a2319b" />
 
 <details>
 <summary><b>w/o theme</b></summary>
 <br/>
 
-<img width="800" height="533" alt="Screenrecording2026-12-3112 36 47PM-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/f824710f-6007-4c7a-a347-31e3352a5b74" />
+<img width="800" height="538" alt="Screenrecording2026-12-311 19 59PM-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/9cfe199a-a737-4838-95cd-cb974f0feedc" />
 
 <br/><br/>
 </details>
