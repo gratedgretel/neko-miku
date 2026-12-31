@@ -16,7 +16,7 @@ jobs:
           path: my-plugin
 
       - name: Clone official Vencord repository
-        run: git clone --depth 1 https://github.com vencord
+        run: git clone --depth 1 https://github.com/Vendicated/Vencord
 
       - name: Copy NekoMiku into Vencord userplugins
         run: |
