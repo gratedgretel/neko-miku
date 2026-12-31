@@ -1,11 +1,29 @@
-import definePlugin from "@utils/types";
+import { definePluginSettings } from "@api/Settings";
+import definePlugin, { OptionType } from "@utils/types";
 
 let nekomikuEl: HTMLDivElement | null = null;
+
+const DEFAULT_IMAGE = "https://i.pinimg.com/originals/e2/45/27/e24527408cab572eb4a5adc8aec3afb5.gif";
+
+const settings = definePluginSettings({
+    imageUrl: {
+        type: OptionType.STRING,
+        description: "image or gif url",
+        default: DEFAULT_IMAGE,
+        onChange: (newValue: string) => {
+            if (nekomikuEl) {
+                const url = newValue.trim() || DEFAULT_IMAGE;
+                nekomikuEl.style.backgroundImage = `url("${url}")`;
+            }
+        }
+    }
+});
 
 export default definePlugin({
     name: "nekomiku",
     description: "its rather nice to have a small miku with cat ears to entertain you indefinitely on the corner of your screen.",
     authors: [{ name: "hassledhansel / gratedgretel", id: 197007859n }],
+    settings,
 
     start() {
         document.getElementById("nekomiku-overlay")?.remove();
@@ -17,13 +35,15 @@ export default definePlugin({
         const minSize = 60;
         const maxSize = 600;
 
+        const initialUrl = settings.store.imageUrl?.trim() || DEFAULT_IMAGE;
+
         Object.assign(el.style, {
             position: "fixed",
             bottom: "20px",
             right: "20px",
             width: `${currentSize}px`,
             height: `${currentSize}px`,
-            backgroundImage: 'url("https://i.pinimg.com/originals/e2/45/27/e24527408cab572eb4a5adc8aec3afb5.gif")',
+            backgroundImage: `url("${initialUrl}")`,
             backgroundSize: "contain",
             backgroundRepeat: "no-repeat",
             backgroundPosition: "bottom right",
