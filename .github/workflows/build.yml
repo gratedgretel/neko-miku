@@ -21,7 +21,7 @@ jobs:
       - name: Copy NekoMiku into Vencord userplugins
         run: |
           mkdir -p vencord/src/userplugins
-          cp -r my-plugin/nekoMiku vencord/src/userplugins/
+          cp -r my-plugin/NekoMiku vencord/src/userplugins/
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
