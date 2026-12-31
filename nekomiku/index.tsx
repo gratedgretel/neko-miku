@@ -1,20 +1,108 @@
 import { definePluginSettings } from "@api/Settings";
 import definePlugin, { OptionType } from "@utils/types";
 
-let nekomikuEl: HTMLDivElement | null = null;
+let nekomikuEls: HTMLDivElement[] = [];
 
 const DEFAULT_IMAGE = "https://i.pinimg.com/originals/e2/45/27/e24527408cab572eb4a5adc8aec3afb5.gif";
 
+function clearAll() {
+    nekomikuEls.forEach(el => el.remove());
+    document.querySelectorAll(".nekomiku-overlay").forEach(el => el.remove());
+    nekomikuEls = [];
+}
+
+function createCharacter(url: string, index: number) {
+    const el = document.createElement("div");
+    el.className = "nekomiku-overlay";
+
+    let currentSize = 180;
+    const minSize = 60;
+    const maxSize = 600;
+
+   
+    const rightOffset = 20 + (index * 140);
+
+    Object.assign(el.style, {
+        position: "fixed",
+        bottom: "20px",
+        right: `${rightOffset}px`,
+        width: `${currentSize}px`,
+        height: `${currentSize}px`,
+        backgroundImage: `url("${url}")`,
+        backgroundSize: "contain",
+        backgroundRepeat: "no-repeat",
+        backgroundPosition: "bottom right",
+        zIndex: `${9999 + index}`,
+        cursor: "grab",
+        userSelect: "none",
+        touchAction: "none"
+    });
+
+    let isDragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    el.onpointerdown = (e: PointerEvent) => {
+        isDragging = true;
+        const rect = el.getBoundingClientRect();
+        el.style.bottom = "auto";
+        el.style.right = "auto";
+        el.style.left = `${rect.left}px`;
+        el.style.top = `${rect.top}px`;
+        el.style.cursor = "grabbing";
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        el.setPointerCapture(e.pointerId);
+    };
+
+    el.onpointermove = (e: PointerEvent) => {
+        if (!isDragging) return;
+        el.style.left = `${e.clientX - offsetX}px`;
+        el.style.top = `${e.clientY - offsetY}px`;
+    };
+
+    el.onpointerup = (e: PointerEvent) => {
+        isDragging = false;
+        el.style.cursor = "grab";
+        if (el.hasPointerCapture(e.pointerId)) {
+            el.releasePointerCapture(e.pointerId);
+        }
+    };
+
+    el.addEventListener("wheel", (e: WheelEvent) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const step = e.deltaY < 0 ? 15 : -15;
+        currentSize = Math.min(maxSize, Math.max(minSize, currentSize + step));
+
+        el.style.width = `${currentSize}px`;
+        el.style.height = `${currentSize}px`;
+    }, { passive: false });
+
+    (document.body || document.documentElement).appendChild(el);
+    nekomikuEls.push(el);
+}
+
+function spawnAll(rawInput?: string) {
+    clearAll();
+
+    const input = (rawInput ?? settings.store.imageUrls ?? "").trim();
+    const urls = input
+        ? input.split(/[\n,]+/).map(u => u.trim()).filter(Boolean)
+        : [DEFAULT_IMAGE];
+
+    const finalUrls = urls.length > 0 ? urls : [DEFAULT_IMAGE];
+    finalUrls.forEach((url, index) => createCharacter(url, index));
+}
+
 const settings = definePluginSettings({
-    imageUrl: {
+    imageUrls: {
         type: OptionType.STRING,
-        description: "insert any gif of your choice if you dont like miku..",
+        description: "Image or GIF URLs for NekoMiku (separate multiple URLs with commas)",
         default: DEFAULT_IMAGE,
         onChange: (newValue: string) => {
-            if (nekomikuEl) {
-                const url = newValue.trim() || DEFAULT_IMAGE;
-                nekomikuEl.style.backgroundImage = `url("${url}")`;
-            }
+            spawnAll(newValue);
         }
     }
 });
@@ -26,82 +114,10 @@ export default definePlugin({
     settings,
 
     start() {
-        document.getElementById("nekomiku-overlay")?.remove();
-
-        const el = document.createElement("div");
-        el.id = "nekomiku-overlay";
-
-        let currentSize = 180;
-        const minSize = 60;
-        const maxSize = 600;
-
-        const initialUrl = settings.store.imageUrl?.trim() || DEFAULT_IMAGE;
-
-        Object.assign(el.style, {
-            position: "fixed",
-            bottom: "20px",
-            right: "20px",
-            width: `${currentSize}px`,
-            height: `${currentSize}px`,
-            backgroundImage: `url("${initialUrl}")`,
-            backgroundSize: "contain",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: "bottom right",
-            zIndex: "9999",
-            cursor: "grab",
-            userSelect: "none",
-            touchAction: "none"
-        });
-
-        let isDragging = false;
-        let offsetX = 0;
-        let offsetY = 0;
-
-        el.onpointerdown = (e: PointerEvent) => {
-            isDragging = true;
-            const rect = el.getBoundingClientRect();
-            el.style.bottom = "auto";
-            el.style.right = "auto";
-            el.style.left = `${rect.left}px`;
-            el.style.top = `${rect.top}px`;
-            el.style.cursor = "grabbing";
-            offsetX = e.clientX - rect.left;
-            offsetY = e.clientY - rect.top;
-            el.setPointerCapture(e.pointerId);
-        };
-
-        el.onpointermove = (e: PointerEvent) => {
-            if (!isDragging) return;
-            el.style.left = `${e.clientX - offsetX}px`;
-            el.style.top = `${e.clientY - offsetY}px`;
-        };
-
-        el.onpointerup = (e: PointerEvent) => {
-            isDragging = false;
-            el.style.cursor = "grab";
-            if (el.hasPointerCapture(e.pointerId)) {
-                el.releasePointerCapture(e.pointerId);
-            }
-        };
-
-        el.addEventListener("wheel", (e: WheelEvent) => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            const step = e.deltaY < 0 ? 15 : -15;
-            currentSize = Math.min(maxSize, Math.max(minSize, currentSize + step));
-
-            el.style.width = `${currentSize}px`;
-            el.style.height = `${currentSize}px`;
-        }, { passive: false });
-
-        (document.body || document.documentElement).appendChild(el);
-        nekomikuEl = el;
+        spawnAll();
     },
 
     stop() {
-        nekomikuEl?.remove();
-        document.getElementById("nekomiku-overlay")?.remove();
-        nekomikuEl = null;
+        clearAll();
     }
 });
