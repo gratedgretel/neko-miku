@@ -71,9 +71,11 @@ heavily inspired off of that <a href="https://github.com/UbeJelly/KoDansu">konat
 <p>you can always edit this and put your own gif/img with any character you want, its all up to you.</p>
 
 <details>
-<summary><b>+</b></summary>
+<summary><b>features</b></summary>
 <br/>
-<img width="872" height="433" alt="image" src="https://github.com/user-attachments/assets/e23ad436-199f-4a53-b7c7-07400b2deccb" />
+
+  <img width="800" height="539" alt="Screenrecording2026-12-315 10 25PM-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/49bf58c4-15f3-4cac-bf79-65362258248e" />
+
 <br/><br/>
 </details>
 <p>this might work the same with equicord but youd have to go through the same pain i went through to change the vencord thing to equicord</p>
