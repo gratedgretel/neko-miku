@@ -99,7 +99,7 @@ function spawnAll(rawInput?: string) {
 const settings = definePluginSettings({
     imageUrls: {
         type: OptionType.STRING,
-        description: "Image or GIF URLs for NekoMiku (separate multiple URLs with commas)",
+        description: "img/gif of your choice if you dont like miku.. (separate multiple urls with commas)",
         default: DEFAULT_IMAGE,
         onChange: (newValue: string) => {
             spawnAll(newValue);
