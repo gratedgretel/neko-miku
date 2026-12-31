@@ -27,3 +27,4 @@ you can also just copy the css and put it in your quick css editor if youre too 
 somewhat inspired off of that <a href="https://github.com/UbeJelly/KoDansu">konata desktop thing</a>
 <p>you can always edit this and put your own gif/img with any character you want, its all up to you. i only made this for fun lol</p>
 <p>maybe ill update this one day to make it draggable like the original konata one</p>
+(edit): ill have to make a plugin for this since its not really possible on css.
