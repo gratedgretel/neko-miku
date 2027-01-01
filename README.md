@@ -36,7 +36,7 @@ pnpm build
 
 ### enable plugin
 
-go in discord, then settings, then click on themes and search up 'nekomiku'
+go in discord, then settings, then click on plugins and search up 'nekomiku'
 
 <details>
 <summary><b>+</b></summary>
